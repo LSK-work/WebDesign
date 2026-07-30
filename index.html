@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIM YUJIN — Web Designer Portfolio</title>
+<meta name="description" content="웹디자인 포트폴리오 — UI/UX 및 브랜딩 작업 모음">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#f6f5f1;
+    --paper-2:#efeee9;
+    --ink:#17171b;
+    --ink-soft:#5a5a56;
+    --line:#dcdad2;
+    --accent:#2f5d8a; /* 전역 UI 액센트 - 스틸 블루 */
+    --accent-soft:#e7edf3;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--accent); color:#fff;}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,245,241,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-style:italic;
+  }
+  .logo span{ font-style:normal; color:var(--accent); }
+  .nav-links{ display:flex; gap:36px; align-items:center; }
+  .nav-links a{
+    font-size:14px;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:2px;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--ink);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    border:1px solid var(--ink);
+    padding:8px 16px;
+    font-size:13px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+  .menu-btn{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:120px 32px 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 60% 50% at 70% 20%, black, transparent);
+            mask-image:radial-gradient(ellipse 60% 50% at 70% 20%, black, transparent);
+    opacity:.6;
+    pointer-events:none;
+  }
+  .hero-inner{ max-width:1180px; margin:0 auto; position:relative; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:26px;
+  }
+  .eyebrow .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 84px);
+    line-height:1.04;
+    max-width:900px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--accent);
+  }
+  .hero-sub{
+    margin-top:28px;
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:520px;
+    line-height:1.7;
+  }
+  .hero-meta{
+    margin-top:56px;
+    display:flex;
+    gap:64px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+  .hero-meta div{ font-size:13px; }
+  .hero-meta .label{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+  .hero-meta .value{ font-size:15px; }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:48px;
+    flex-wrap:wrap; gap:16px;
+    padding-top:100px;
+  }
+  .section-head .num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    font-size:13px;
+  }
+  .section-head h2{
+    font-size:clamp(28px, 3.4vw, 42px);
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    font-size:14px;
+    max-width:280px;
+    text-align:right;
+    line-height:1.6;
+  }
+
+  /* ---------- WORK GRID ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:28px;
+    padding-bottom:60px;
+  }
+  .card{
+    position:relative;
+    opacity:0; transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .card.in{ opacity:1; transform:translateY(0); }
+  .card.featured{ grid-column:1 / -1; }
+
+  .frame{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+  }
+  .card:hover .frame{
+    box-shadow:0 22px 40px -20px rgba(23,23,27,0.28);
+    transform:translateY(-4px);
+    border-color:var(--card-accent, var(--accent));
+  }
+
+  .chrome{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .chrome .b{ width:8px; height:8px; border-radius:50%; background:#d7d5cd; }
+  .chrome .urlbar{
+    margin-left:8px;
+    flex:1;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    background:#fff;
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+
+  .shot{
+    aspect-ratio:16/10;
+    position:relative;
+    background:
+      radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--card-accent) 35%, white) 0%, transparent 45%),
+      linear-gradient(150deg, color-mix(in srgb, var(--card-accent) 90%, black 4%), color-mix(in srgb, var(--card-accent) 55%, white 30%));
+    display:flex;
+    align-items:flex-end;
+    padding:22px;
+    /* 실제 프로젝트 스크린샷을 넣으려면 아래 background 대신
+       background-image:url('images/project-01.jpg'); background-size:cover; 로 교체하세요 */
+  }
+  .card.featured .shot{ aspect-ratio:16/8; }
+  .shot .placeholder-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:rgba(255,255,255,.85);
+    background:rgba(0,0,0,.18);
+    padding:5px 10px;
+    border-radius:20px;
+    backdrop-filter:blur(4px);
+  }
+  .shot::after{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px dashed rgba(255,255,255,.35);
+    border-radius:4px;
+    pointer-events:none;
+  }
+
+  .meta{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:20px 4px 0;
+    gap:16px;
+  }
+  .meta h3{ font-size:20px; margin-bottom:6px; }
+  .meta .tags{
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .meta .tags span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:20px;
+  }
+  .swatches{
+    display:flex; gap:6px;
+    opacity:0; transform:translateY(-4px);
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .card:hover .swatches{ opacity:1; transform:translateY(0); }
+  .swatches .chip{
+    width:16px; height:16px; border-radius:50%;
+    border:1px solid rgba(0,0,0,.08);
+  }
+  .swatch-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    text-align:right;
+  }
+
+  @media (max-width:760px){
+    .work-grid{ grid-template-columns:1fr; }
+    .card.featured{ grid-column:auto; }
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding-bottom:100px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+  }
+  .about p{
+    font-size:18px;
+    line-height:1.85;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  .about p strong{ color:var(--ink); font-weight:600; }
+  .skills{
+    display:flex; flex-wrap:wrap; gap:10px;
+    align-content:flex-start;
+  }
+  .skills span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--line);
+    padding:7px 12px;
+    border-radius:20px;
+    color:var(--ink-soft);
+  }
+  @media (max-width:760px){
+    .about{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    border-top:1px solid var(--line);
+    padding:90px 32px 40px;
+  }
+  .contact-inner{
+    max-width:1180px; margin:0 auto;
+  }
+  .contact h2{
+    font-size:clamp(32px, 6vw, 64px);
+  }
+  .contact h2 a{ border-bottom:1px solid var(--ink); }
+  .contact h2 a:hover{ color:var(--accent); border-color:var(--accent); }
+  .contact-links{
+    display:flex; gap:32px; margin-top:36px; flex-wrap:wrap;
+  }
+  .contact-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+  }
+  .contact-links a:hover{ color:var(--ink); border-color:var(--ink); }
+  .foot-bottom{
+    margin-top:80px;
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    flex-wrap:wrap; gap:8px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .card{ transition:none; opacity:1; transform:none; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo">KIM YUJIN <span>· 디자인</span></a>
+    <nav class="nav-links">
+      <a href="#work">작업</a>
+      <a href="#about">소개</a>
+      <a href="#contact">연락처</a>
+    </nav>
+    <a href="#contact" class="nav-cta">이력서 보기</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> WEB DESIGN PORTFOLIO — 2026</div>
+    <h1>화면 속 여백 하나까지,<br>목적을 담아 <em>설계</em>합니다.</h1>
+    <p class="hero-sub">
+      브랜드 사이트부터 서비스 대시보드까지, 사용자의 흐름을 먼저 그리고
+      그 위에 타이포와 색을 얹는 방식으로 작업하는 웹디자이너 김유진입니다.
+    </p>
+    <div class="hero-meta">
+      <div><div class="label">Role</div><div class="value">UI/UX · 웹디자인</div></div>
+      <div><div class="label">Tools</div><div class="value">Figma, Photoshop</div></div>
+      <div><div class="label">Based in</div><div class="value">Seoul, KR</div></div>
+      <div><div class="label">Status</div><div class="value">신규 프로젝트 문의 환영</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section id="work">
+    <div class="section-head">
+      <div>
+        <div class="num mono">01 / WORK</div>
+        <h2>최근 작업</h2>
+      </div>
+      <p>각 프로젝트 카드에 마우스를 올리면 사용된 컬러 팔레트를 확인할 수 있습니다.</p>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+
+      <!-- 대표 프로젝트 -->
+      <article class="card featured" style="--card-accent:#3f6fa5;">
+        <div class="frame">
+          <div class="chrome">
+            <span class="b"></span><span class="b"></span><span class="b"></span>
+            <div class="urlbar">greentable-market.co.kr</div>
+          </div>
+          <!-- 실제 스크린샷으로 교체: 이 div를 <img src="images/project-01.jpg" alt="..."> 로 바꾸세요 -->
+          <div class="shot">
+            <span class="placeholder-tag">이미지를 이 영역에 교체하세요 · 1600×1000</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            <h3>그린테이블 파머스마켓</h3>
+            <div class="tags"><span>브랜딩</span><span>이커머스</span><span>반응형</span></div>
+          </div>
+          <div>
+            <div class="swatches">
+              <span class="chip" style="background:#3f6fa5"></span>
+              <span class="chip" style="background:#e7c873"></span>
+              <span class="chip" style="background:#1f2a33"></span>
+            </div>
+            <div class="swatch-label">#3F6FA5 · #E7C873</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" style="--card-accent:#c1443c;">
+        <div class="frame">
+          <div class="chrome">
+            <span class="b"></span><span class="b"></span><span class="b"></span>
+            <div class="urlbar">noteon.app</div>
+          </div>
+          <div class="shot">
+            <span class="placeholder-tag">이미지 교체 영역 · 1200×750</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            <h3>노트온 캘린더 앱</h3>
+            <div class="tags"><span>모바일 UI</span><span>SaaS</span></div>
+          </div>
+          <div>
+            <div class="swatches">
+              <span class="chip" style="background:#c1443c"></span>
+              <span class="chip" style="background:#f2e9df"></span>
+            </div>
+            <div class="swatch-label">#C1443C</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" style="--card-accent:#4c7a5a;">
+        <div class="frame">
+          <div class="chrome">
+            <span class="b"></span><span class="b"></span><span class="b"></span>
+            <div class="urlbar">brewworks.coffee</div>
+          </div>
+          <div class="shot">
+            <span class="placeholder-tag">이미지 교체 영역 · 1200×750</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            <h3>브루웍스 커피</h3>
+            <div class="tags"><span>브랜딩</span><span>랜딩페이지</span></div>
+          </div>
+          <div>
+            <div class="swatches">
+              <span class="chip" style="background:#4c7a5a"></span>
+              <span class="chip" style="background:#e0d6c3"></span>
+            </div>
+            <div class="swatch-label">#4C7A5A</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" style="--card-accent:#7a5ea8;">
+        <div class="frame">
+          <div class="chrome">
+            <span class="b"></span><span class="b"></span><span class="b"></span>
+            <div class="urlbar">studio-pilot.io</div>
+          </div>
+          <div class="shot">
+            <span class="placeholder-tag">이미지 교체 영역 · 1200×750</span>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            <h3>파일럿 대시보드</h3>
+            <div class="tags"><span>SaaS 대시보드</span><span>데이터 시각화</span></div>
+          </div>
+          <div>
+            <div class="swatches">
+              <span class="chip" style="background:#7a5ea8"></span>
+              <span class="chip" style="background:#f4f1f9"></span>
+            </div>
+            <div class="swatch-label">#7A5EA8</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head">
+      <div>
+        <div class="num mono">02 / ABOUT</div>
+        <h2>소개</h2>
+      </div>
+    </div>
+    <div class="about">
+      <p>
+        5년째 웹과 앱 화면을 그리고 있습니다. <strong>사용자가 헤매지 않는 흐름</strong>을
+        가장 우선에 두고, 그 다음 브랜드가 가진 톤을 타이포와 색으로 옮기는 순서로 작업합니다.
+        작은 커머스 브랜드부터 SaaS 대시보드까지 다양한 규모의 프로젝트를 진행했습니다.
+      </p>
+      <div class="skills">
+        <span>Figma</span>
+        <span>Photoshop</span>
+        <span>Illustrator</span>
+        <span>Webflow</span>
+        <span>디자인 시스템</span>
+        <span>프로토타이핑</span>
+        <span>HTML / CSS</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <h2>새 프로젝트 이야기가 있다면,<br><a href="mailto:hello@example.com">hello@example.com</a></h2>
+    <div class="contact-links">
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Behance</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KIM YUJIN. All rights reserved.</span>
+      <span>Seoul, South Korea</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 스크롤 시 카드 fade-in
+  const cards = document.querySelectorAll('.card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  cards.forEach(c=>io.observe(c));
+</script>
+
+</body>
+</html>
